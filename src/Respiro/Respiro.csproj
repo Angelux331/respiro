@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <NoWarn>$(NoWarn);WFO0003</NoWarn>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>Respiro</AssemblyName>
+    <RootNamespace>Respiro</RootNamespace>
+    <ApplicationIcon>Assets\Respiro.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Version>1.0.0</Version>
+    <Product>Respiro</Product>
+    <Company>Respiro</Company>
+    <Description>Respiro: pausas para la vista, el cuerpo y el agua</Description>
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <SatelliteResourceLanguages>es;en</SatelliteResourceLanguages>
+    <TieredPGO>true</TieredPGO>
+    <ServerGarbageCollector>false</ServerGarbageCollector>
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+    <Configurations>Debug;Release;Preview</Configurations>
+  </PropertyGroup>
+
+  <!-- Preview (dotnet build -c Preview): no UAC, a test hosts file in %TEMP%, no certificates; for screenshots and tests. -->
+  <PropertyGroup Condition="'$(Configuration)'=='Preview'">
+    <ApplicationManifest>app.preview.manifest</ApplicationManifest>
+    <DefineConstants>$(DefineConstants);PREVIEW</DefineConstants>
+    <Optimize>true</Optimize>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\Respiro.ico" />
+    <!-- JetBrains Mono (SIL OFL 1.1), embedded for every figure and panel heading. -->
+    <Resource Include="Assets\Fonts\*.ttf" />
+    <!-- Browser extension for specific pages (from Umbral): copied to ProgramData at start-up. -->
+    <EmbeddedResource Include="Block\Extension\*.*" Exclude="Block\Extension\rules.json*" LogicalName="ext/%(Filename)%(Extension)" />
+    <None Include="Assets\Fonts\OFL.txt" Link="licenses\JetBrainsMono-OFL.txt" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,14 @@
+# Compilación de .NET
+bin/
+obj/
+.vs/
+*.user
+
+# La app publicada: se genera con «dotnet publish src\Respiro -c Release -o app»
+app/
+
+# Accesos directos con rutas de este equipo
+*.lnk
+
+# Reglas que la app escribe para la extensión mientras funciona (tus sitios bloqueados)
+src/Respiro/Block/Extension/rules.json

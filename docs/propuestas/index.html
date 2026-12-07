@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rediseños de Respiro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Sora:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Hanken+Grotesk:wght@400;600;800&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a design review for the product's owner, calm and exact
+   IDEA a studio's comparison board: six working prototypes of one app
+   PICTURE the selected proposal's live mock-up, large, every button working
+   COLOUR white or near-black ground, ink, the selected proposal's accent as the only tint
+   TYPE Space Grotesk + Inter for the page; each mock-up carries its own faces
+   LAYOUT title and image strip on top, mock-up wide with its notes beside; phone: title, strip, mock-up, notes */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0c0f);--ink:light-dark(#0b0b10,#eceef2);--soft:light-dark(#4b5060,#a3a9b6);--ln:light-dark(#e4e6ea,#24272e);--pn:light-dark(#f5f6f8,#14161b);--hl:#10b981}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+.band{padding-block:clamp(24px,3.4vw,52px);padding-inline:max(4vw,16px)}
+.wrap{max-width:1360px;margin:0 auto}
+.top h1{font-size:clamp(32px,4.4vw,52px);text-wrap:balance;max-width:16ch}
+.intro{display:flex;flex-wrap:wrap;gap:12px 40px;align-items:end;justify-content:space-between}
+.intro p{margin:0;max-width:58ch;color:var(--soft)}
+.gal{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,1fr);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:24px;padding-bottom:6px}
+.card{scroll-snap-align:start;border:1px solid var(--ln);border-radius:12px;background:var(--pn);padding:0;text-align:left;color:inherit;font:inherit;cursor:pointer;overflow:hidden;display:flex;flex-direction:column}
+.card:hover{border-color:color-mix(in srgb,var(--ink) 30%,transparent)}
+.card[aria-pressed=true]{outline:2px solid var(--hl);outline-offset:2px}
+.card:focus-visible,.tb button:focus-visible,.nx:focus-visible,.copy:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.thumb{aspect-ratio:1040/720;background:var(--ln);display:block;width:100%;height:auto;object-fit:cover;border-bottom:1px solid var(--ln)}
+.ct{padding:12px 14px 14px;display:grid;gap:4px}
+.ct b{font:600 18px "Space Grotesk",Inter,sans-serif;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ct span{font-size:14px;color:var(--soft);line-height:1.4}
+.badge{font:600 12px Inter,sans-serif;padding:2px 8px;border-radius:99px;background:color-mix(in srgb,var(--hl) 18%,transparent);color:var(--ink)}
+.studio{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;align-items:start}
+.bar1{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.bar1 h2{font-size:clamp(26px,3vw,36px)}
+.tb{display:flex;flex-wrap:wrap;gap:10px}
+.seg1{display:flex;background:var(--pn);border:1px solid var(--ln);border-radius:10px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg1 button{height:38px;padding:0 14px;border:0;border-radius:8px;background:none;color:var(--soft);font:500 14px Inter,sans-serif;cursor:pointer}
+.seg1 button:hover{color:var(--ink)}
+.seg1 button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.nx{height:44px;padding:0 14px;border:1px solid var(--ln);border-radius:10px;background:var(--bg);color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}
+.stage{position:relative;width:100%;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px var(--ln),0 18px 50px -24px color-mix(in srgb,var(--hl) 55%,#000)}
+.hint{font-size:14px;color:var(--soft);margin:10px 0 0}
+.notes{display:grid;gap:22px}
+.notes h3{font-size:15px;font-family:Inter,sans-serif;font-weight:600;letter-spacing:0;margin-bottom:6px}
+.notes p{margin:0;font-size:15px}
+.notes ul{margin:0;padding-left:18px;font-size:15px;display:grid;gap:4px}
+.tagl{font-size:18px;line-height:1.4}
+.sw1{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.sw1 div{display:grid;gap:4px;font-size:13px;color:var(--soft)}
+.sw1 i{display:block;height:38px;border-radius:8px;border:1px solid var(--ln)}
+.sw1 code{font:12px "JetBrains Mono",monospace;color:var(--ink)}
+.typ{display:grid;gap:2px;padding:14px;border:1px solid var(--ln);border-radius:10px;background:var(--pn)}
+.typ b{font-size:30px;line-height:1.1}
+.typ span{font-size:14px;color:var(--soft)}
+.meta{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font-size:13px;padding:4px 10px;border:1px solid var(--ln);border-radius:99px}
+.copy{height:44px;padding:0 16px;border:0;border-radius:10px;background:var(--ink);color:var(--bg);font:600 15px Inter,sans-serif;cursor:pointer;justify-self:start}
+.cmp{width:100%;border-collapse:collapse;font-size:15px}
+.cmp th,.cmp td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--ln);vertical-align:top}
+.cmp th{font-weight:600;color:var(--soft);font-size:14px}
+.cmp td:first-child{font-weight:600;white-space:nowrap}
+.dots{display:inline-flex;gap:3px;vertical-align:middle}
+.dots i{width:10px;height:10px;border-radius:2px;background:var(--ln)}
+.dots i.on{background:var(--ink)}
+.scroll{overflow-x:auto}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 48px}
+.two h2{font-size:clamp(24px,2.6vw,32px);margin-bottom:12px}
+.two p{margin:0 0 10px;color:var(--soft);max-width:62ch}
+.two p b{color:var(--ink)}
+.foot{border-top:1px solid var(--ln);font-size:14px;color:var(--soft)}
+@media(max-width:1100px){.studio{grid-template-columns:minmax(0,1fr)}.notes{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px 32px}}
+@media(max-width:700px){.notes,.two{grid-template-columns:minmax(0,1fr)}.cmp{font-size:13px}.cmp th,.cmp td{padding:8px 6px}}
+
+/* ---------- mock-up (fixed 1040x720, scaled to the stage) ---------- */
+.mock{position:absolute;left:0;top:0;width:1040px;height:720px;transform-origin:0 0;background:var(--bg);color:var(--ink);font:13px/1.4 var(--ft);overflow:hidden;--bar:var(--a1)}
+.mock *{box-sizing:border-box}
+.mock button{font:inherit;color:inherit;cursor:pointer}
+.mock svg.i{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.win{display:grid;grid-template-columns:216px minmax(0,1fr);height:100%;background:var(--bg)}
+.side{background:var(--rail);color:var(--ri);display:flex;flex-direction:column;padding:18px 12px 14px}
+.brand{display:flex;align-items:center;gap:10px;font:600 17px var(--fd);padding:4px 10px 24px}
+.logo{width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,var(--a1),var(--a2));flex:none}
+.mock nav{display:grid;gap:2px}
+.nav{position:relative;display:flex;align-items:center;gap:12px;height:38px;padding:0 12px;border:0;background:none;border-radius:calc(var(--r)*.6);opacity:.8;text-align:left}
+.nav:hover{background:color-mix(in srgb,var(--ri) 8%,transparent);opacity:1}
+.nav.on{background:var(--ra);opacity:1;font-weight:600}
+.stat{margin-top:auto;border:1px solid color-mix(in srgb,var(--ri) 16%,transparent);border-radius:var(--r);padding:12px;display:grid;gap:10px}
+.stx b{display:flex;align-items:center;gap:8px;font-size:13px}
+.stx b i{width:8px;height:8px;border-radius:50%;background:var(--a1)}
+.stx b i.due{background:var(--due)}
+.stx b i.off{background:transparent;border:1.5px solid var(--ri)}
+.stx small{display:block;opacity:.78;font-size:12px;margin-top:2px}
+.cnt{position:relative;display:flex;flex-direction:column;min-height:0}
+.caps{height:32px;display:flex;justify-content:flex-end;flex:none;color:var(--soft)}
+.caps span{width:46px;display:grid;place-items:center}
+.pg{flex:1;padding:0 28px 20px;display:flex;flex-direction:column;gap:14px;min-height:0;overflow:hidden}
+.ph{display:flex;align-items:baseline;gap:14px}
+.ph h1{font:600 26px/1.1 var(--fd);margin:0;letter-spacing:-.01em}
+.date{color:var(--soft)}
+.pn{background:var(--pn);border:1px solid var(--ln);border-radius:var(--r);padding:14px 18px}
+.pnh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:6px}
+.pnh h2{font:600 14px var(--ft);margin:0;letter-spacing:0}
+.lg{color:var(--faint);font-size:12px}
+.lane{display:grid;grid-template-columns:32px 132px minmax(0,1fr) 84px 30px;align-items:center;gap:14px;height:46px;border-top:1px solid var(--ln)}
+.pnh+.lane,.sprail+.lane{border-top:0}
+.li{width:32px;height:32px;display:grid;place-items:center;border-radius:calc(var(--r)*.6);background:var(--pn2)}
+.ln b{display:block;font-weight:600}
+.ln small{color:var(--faint);font-size:12px}
+.tm{font:600 17px var(--fn);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lane[data-st=due] .tm{color:var(--due)}
+.lane[data-st=off]{opacity:.55}
+.lane[data-st=off] .tm{font:400 12px var(--ft);color:var(--faint)}
+.ib{width:30px;height:30px;border-radius:calc(var(--r)*.5);border:1px solid var(--ln);background:var(--pn);display:grid;place-items:center;padding:0}
+.ib:hover,.btn.sec:hover{border-color:var(--soft)}
+.row3{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:14px;flex:1;min-height:0}
+.row3 .pn{display:flex;flex-direction:column}
+.clk{position:relative;display:grid;place-items:center;flex:1;min-height:0}
+.cc{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.cc small{color:var(--faint);font-size:12px}
+.ctime{font:600 32px/1 var(--fn);font-variant-numeric:tabular-nums;display:block}
+.fbt{display:flex;gap:8px}
+.btn{height:32px;padding:0 14px;border-radius:calc(var(--r)*.6);border:1px solid transparent;font-weight:600;white-space:nowrap}
+.btn.pri{background:var(--acc);color:var(--ai)}
+.btn.sec{background:var(--pn);border-color:var(--ln);color:var(--ink)}
+.btn.ghost{background:none;color:var(--soft)}
+.btn.sm{height:28px;padding:0 10px;font-size:12px}
+.side .btn.sec{background:transparent;color:var(--ri);border-color:color-mix(in srgb,var(--ri) 28%,transparent)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:16px 12px;margin-top:6px}
+.stats b{display:block;font:600 24px/1.1 var(--fn);font-variant-numeric:tabular-nums}
+.stats b small{font-size:14px;color:var(--faint);font-weight:400}
+.stats span{color:var(--soft);font-size:12px}
+.stats div:last-child{grid-column:span 2}
+.bars{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;flex:1;min-height:0;margin-top:6px}
+.bc1{display:grid;grid-template-rows:auto 1fr auto;gap:4px;text-align:center;min-height:0}
+.bc1 em{font:600 11px var(--fn);font-style:normal;white-space:nowrap;color:var(--faint);visibility:hidden}
+.bc1.on em{visibility:visible;color:var(--ink)}
+.bc1 div{position:relative}
+.bc1 div i{position:absolute;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--bar) 35%,var(--pn2));border-radius:3px}
+.bc1.on div i{background:var(--bar)}
+.bc1 span{font-size:12px;color:var(--faint)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.rc{display:grid;gap:10px}
+.rc.dim .fr{opacity:.5}
+.rch{display:flex;align-items:center;gap:12px}
+.rch b{font-size:15px;flex:1}
+.fr{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:32px}
+.fr>span{color:var(--soft)}
+.sw{width:40px;height:22px;border-radius:11px;border:1px solid var(--soft);background:transparent;position:relative;padding:0}
+.sw i{position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:var(--soft);transition:transform .14s ease-out}
+.sw.on{background:var(--acc);border-color:var(--acc)}
+.sw.on i{transform:translateX(18px);background:var(--ai)}
+.seg{display:flex;background:var(--pn2);border-radius:calc(var(--r)*.6);padding:2px;gap:2px}
+.seg button{border:0;background:none;height:26px;padding:0 10px;border-radius:calc(var(--r)*.5);color:var(--soft);font-size:12px}
+.seg button.on{background:var(--pn);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.18);font-weight:600}
+.step{display:flex;align-items:center;gap:2px;border:1px solid var(--ln);border-radius:calc(var(--r)*.6);height:30px}
+.step button{width:28px;height:28px;border:0;background:none;font-size:15px;color:var(--soft)}
+.step b{font:600 15px var(--fn);min-width:26px;text-align:center;font-variant-numeric:tabular-nums}
+.step span{color:var(--faint);font-size:12px;padding-right:6px}
+.set .fr{border-top:1px solid var(--ln);min-height:50px}
+.set .pnh+.fr{border-top:0}
+.fr .ds b{display:block;font-weight:600;color:var(--ink)}
+.fr .ds small{color:var(--faint);font-size:12px}
+/* flyout + desktop */
+.desk{position:absolute;inset:0;background:radial-gradient(60% 70% at 20% 30%,color-mix(in srgb,var(--a2) 22%,transparent),transparent),radial-gradient(50% 60% at 80% 20%,color-mix(in srgb,var(--a1) 18%,transparent),transparent),var(--bg)}
+.desk .wm{position:absolute;left:60px;top:70px;font:600 46px/1.05 var(--fd);color:color-mix(in srgb,var(--ink) 16%,transparent);max-width:9ch}
+.fly{position:absolute;right:14px;bottom:62px;width:364px;background:var(--pn);border:1px solid var(--ln);border-radius:calc(var(--r) + 2px);box-shadow:0 18px 40px -12px rgba(0,0,0,.45);padding:16px;display:grid;gap:12px}
+.fh{display:flex;justify-content:space-between;align-items:start}
+.fh small{color:var(--faint);font-size:12px}
+.fh b{display:block;font:600 22px/1.15 var(--fd)}
+.fly .lane{grid-template-columns:26px 76px minmax(0,1fr) 62px;height:36px;gap:10px}
+.fly .li{width:26px;height:26px}
+.fly .tm{font-size:14px}
+.ffoc{display:flex;align-items:center;gap:10px;border-top:1px solid var(--ln);padding-top:12px}
+.ffoc span{color:var(--soft);flex:1}
+.ffoc b{font:600 17px var(--fn);font-variant-numeric:tabular-nums}
+.fpz{display:grid;gap:6px}
+.fpz>span{color:var(--soft);font-size:12px}
+.fpz .seg button{flex:1}
+.ffoot{display:flex;align-items:center;gap:8px;border-top:1px solid var(--ln);padding-top:12px}
+.ffoot .sp1{flex:1}
+.task{position:absolute;left:0;right:0;bottom:0;height:48px;background:color-mix(in srgb,var(--pn) 88%,var(--bg));border-top:1px solid var(--ln);display:flex;align-items:center;justify-content:flex-end;gap:14px;padding:0 14px;color:var(--soft);font-size:11px;line-height:1.25;text-align:right}
+.tray{width:34px;height:34px;border-radius:6px;display:grid;place-items:center;background:color-mix(in srgb,var(--ink) 10%,transparent)}
+.tray .logo{width:16px;height:16px;border-radius:5px}
+/* break */
+.brk{position:absolute;inset:0;background:var(--bg);display:grid;place-items:center;overflow:hidden}
+.bgx{position:absolute;inset:0;pointer-events:none}
+.bcx{position:relative;display:grid;justify-items:center;text-align:center;gap:10px;max-width:560px;padding:34px 44px}
+.bi{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--ln);background:var(--pn)}
+.bcx h2{font:600 34px/1.1 var(--fd);margin:6px 0 0}
+.bcx p{margin:0;color:var(--soft);font-size:15px;max-width:40ch}
+.btx{font:600 104px/1 var(--fn);font-variant-numeric:tabular-nums;margin:8px 0 4px;letter-spacing:-.02em}
+.brth{display:grid;justify-items:center;gap:6px;width:260px}
+.brth div{width:100%;height:4px;border-radius:2px;background:var(--pn2);overflow:hidden}
+.brth i{display:block;height:100%;background:var(--a1);transform-origin:left;animation:breath 8s ease-in-out infinite}
+.brth span{font-size:14px;color:var(--soft)}
+.bbt{display:flex;gap:10px;margin-top:10px}
+@keyframes breath{0%,100%{transform:scaleX(.12)}50%{transform:scaleX(1)}}
+@keyframes rise{0%,100%{transform:scaleY(.62)}50%{transform:scaleY(1)}}
+@keyframes widen{0%,100%{transform:scaleX(.82)}50%{transform:scaleX(1)}}
+@keyframes tide{0%,100%{transform:translateY(70px)}50%{transform:translateY(0)}}
+@keyframes bloom{0%,100%{transform:scale(.85)}50%{transform:scale(1.05)}}
+
+/* signature: Aurora ribbons */
+.au{position:relative;height:30px}
+.au::before{content:"";position:absolute;left:0;right:0;bottom:7px;height:4px;border-radius:4px;background:color-mix(in srgb,var(--ink) 9%,transparent)}
+.au i{position:absolute;left:0;bottom:7px;height:4px;width:calc(var(--p)*100%);border-radius:4px;background:linear-gradient(90deg,color-mix(in srgb,var(--a2) 40%,transparent),var(--a1));box-shadow:0 0 calc(3px + var(--p)*12px) color-mix(in srgb,var(--a1) 65%,transparent)}
+.au s{position:absolute;left:0;bottom:11px;width:calc(var(--p)*100%);height:calc(3px + var(--p)*19px);background:repeating-linear-gradient(90deg,var(--a1) 0 1.5px,transparent 1.5px 5px);-webkit-mask:linear-gradient(to top,#000,transparent),linear-gradient(90deg,transparent,#000);-webkit-mask-composite:source-in;mask:linear-gradient(to top,#000,transparent),linear-gradient(90deg,transparent,#000);mask-composite:intersect;opacity:calc(.25 + var(--p)*.7)}
+.au.next i{background:linear-gradient(90deg,color-mix(in srgb,var(--a1) 30%,transparent),var(--a2))}
+.au.next s{background:repeating-linear-gradient(90deg,var(--a2) 0 1.5px,transparent 1.5px 5px)}
+.au.due i{background:linear-gradient(90deg,color-mix(in srgb,var(--a2) 30%,transparent),var(--due));box-shadow:0 0 14px color-mix(in srgb,var(--due) 60%,transparent)}
+.au.due s{background:repeating-linear-gradient(90deg,var(--due) 0 1.5px,transparent 1.5px 5px)}
+.au.off::before{background:none;border-top:2px dashed var(--ln);height:0}
+.ring .rt{fill:none;stroke:color-mix(in srgb,var(--ink) 10%,transparent)}
+.ring .rf{fill:none;stroke:var(--a1);stroke-linecap:round}
+.ring.rau .rf{stroke:url(#aug);filter:drop-shadow(0 0 6px color-mix(in srgb,var(--a1) 55%,transparent))}
+.ring.rmi .rf{stroke:var(--acc)}
+:is(.mock[data-p=aurora],.mock[data-p=boreal]) .bgx i{position:absolute;bottom:-20%;width:58%;height:110%;border-radius:50%;transform-origin:50% 100%;animation:rise 8s ease-in-out infinite}
+:is(.mock[data-p=aurora],.mock[data-p=boreal]) .bgx i:nth-child(1){left:-8%;background:radial-gradient(ellipse at 50% 100%,color-mix(in srgb,var(--a1) 55%,transparent),transparent 62%)}
+:is(.mock[data-p=aurora],.mock[data-p=boreal]) .bgx i:nth-child(2){left:24%;background:radial-gradient(ellipse at 50% 100%,color-mix(in srgb,var(--a2) 50%,transparent),transparent 60%);animation-delay:-1.2s}
+:is(.mock[data-p=aurora],.mock[data-p=boreal]) .bgx i:nth-child(3){left:52%;background:radial-gradient(ellipse at 50% 100%,color-mix(in srgb,var(--a3) 38%,transparent),transparent 60%);animation-delay:-2.4s}
+:is(.mock[data-p=aurora],.mock[data-p=boreal]) .bgx b{position:absolute;inset:0;background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--bg) 55%,transparent) 0 2px,transparent 2px 9px)}
+.mock[data-p=aurora] .bi{border-color:color-mix(in srgb,var(--a1) 50%,var(--ln))}
+
+/* Grafito */
+:is(.mock[data-p=grafito],.mock[data-p=boreal]) .side{border-right:1px solid var(--ln)}
+:is(.mock[data-p=grafito],.mock[data-p=boreal]) .pnh h2{font:600 12px var(--fn);color:var(--soft)}
+.mock[data-p=grafito] .ctime{font-weight:600}
+:is(.mock[data-p=grafito],.mock[data-p=boreal]) .li{background:transparent;border:1px solid var(--ln)}
+.mock[data-p=grafito]{--bar:var(--a3)}
+.gf{display:flex;gap:3px;height:14px}
+.gf b{flex:1;background:var(--pn2);border:1px solid var(--ln);border-radius:2px}
+.gf b.on{background:var(--a3);border-color:transparent;opacity:.75}
+.gf b.cur{opacity:1}
+.gf.next b.on{background:var(--nx)}
+.gf.due b.on{background:var(--due);opacity:1}
+.gf.off b{background:transparent;border-style:dashed}
+.gclk{display:grid;gap:10px;width:100%;padding:0 4px}
+.bo{position:relative;height:30px}
+.bo .tr{position:absolute;left:0;right:0;bottom:9px;height:6px;border-radius:3px;background:var(--pn2);box-shadow:inset 0 0 0 1px var(--ln)}
+.bo .tr i{position:absolute;left:0;top:0;bottom:0;width:calc(var(--p)*100%);border-radius:3px;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 10%,transparent),color-mix(in srgb,var(--c) 55%,transparent) 70%,var(--c));box-shadow:0 0 calc(var(--p)*10px) color-mix(in srgb,var(--c) 40%,transparent)}
+.bo .tr em{position:absolute;top:-5px;bottom:-5px;left:calc(var(--p)*100%);width:2px;margin-left:-1px;border-radius:1px;background:var(--c);box-shadow:0 0 calc(3px + var(--p)*12px) var(--c),0 0 2px var(--c)}
+.bo .ru{position:absolute;left:0;right:0;bottom:0;height:4px;background:repeating-linear-gradient(90deg,var(--faint) 0 1px,transparent 1px calc(100%/var(--n)));border-right:1px solid var(--faint);opacity:.55}
+.bo.off .tr{background:none;box-shadow:none;border-top:1px dashed var(--faint);height:0;bottom:12px}
+.bo.mini{height:22px}.bo.mini .tr{bottom:6px;height:5px}.bo.mini .tr em{top:-4px;bottom:-4px}.bo.mini.off .tr{bottom:8px}
+.bclk code{font:12px var(--fn);color:var(--soft)}
+.mock[data-p=boreal]{--bar:var(--a1)}
+.gclk .ctime{font-size:44px}
+.gclk code{font:12px var(--fn);color:var(--soft)}
+:is(.mock[data-p=grafito],.mock[data-p=boreal]) .ffoot .btn.ghost{border:1px solid var(--ln);color:var(--due)}
+.mock[data-p=boreal] .brk .btn.ghost{border:1px solid var(--ln)}
+.mock[data-p=boreal] .bcx{background:color-mix(in srgb,var(--pn) 88%,transparent);border:1px solid var(--ln);border-radius:var(--r);padding:30px 56px}
+.mock[data-p=grafito] .bcx{background:var(--pn);border:1px solid var(--ln);border-radius:var(--r);padding:30px 56px}
+.mock[data-p=grafito] .bgx{background-image:linear-gradient(var(--ln) 1px,transparent 1px),linear-gradient(90deg,var(--ln) 1px,transparent 1px);background-size:40px 40px;opacity:.45}
+:is(.mock[data-p=grafito],.mock[data-p=boreal]) .btx{font-size:92px}
+
+/* Espectro */
+.mock[data-p=espectro] .ph h1{font-weight:500}
+.mock[data-p=espectro] .li{background:transparent;border:1px solid var(--ln)}
+.mock[data-p=espectro]{--bar:var(--a1)}
+.sp{position:relative;height:28px}
+.sp::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--ln)}
+.sp::after{content:"";position:absolute;left:0;top:50%;height:1px;width:calc(var(--p)*100%);background:var(--c)}
+.sp i{position:absolute;left:calc(var(--p)*100%);top:2px;bottom:2px;width:1px;background:var(--c)}
+.sp.next i{top:-3px;bottom:-3px;width:2px}
+.sp.due i{background:var(--due);box-shadow:4px 0 0 var(--due)}
+.sp.due::after{background:var(--due)}
+.sp.off::before{background:none;border-top:1px dashed var(--faint)}
+.sp.off i{display:none}
+.sprail{position:relative;height:72px;margin:2px 0 6px;border-bottom:1px solid var(--ln)}
+.sprail .sc{position:absolute;left:0;right:0;bottom:0;height:10px;background:repeating-linear-gradient(90deg,var(--ln) 0 1px,transparent 1px calc(100%/12))}
+.sprail i{position:absolute;bottom:0;width:1px;background:var(--c)}
+.sprail i.due{background:var(--due);box-shadow:4px 0 0 var(--due)}
+.sprail em{position:absolute;font:500 12px var(--ft);font-style:normal;white-space:nowrap;color:var(--ink);transform:translateX(8px)}
+.sprail u{position:absolute;bottom:-1px;font-size:11px;color:var(--faint);text-decoration:none;transform:translate(-50%,16px)}
+.mock[data-p=espectro] .sprail{margin-bottom:22px}
+.sclk{display:grid;gap:12px;width:100%}
+.sclk .ctime{font-size:44px;font-weight:500}
+.srl{position:relative;height:40px;background:repeating-linear-gradient(90deg,var(--ln) 0 1px,transparent 1px calc(100%/25))}
+.srl i{position:absolute;top:0;bottom:0;left:calc(var(--p)*100%);width:2px;background:var(--a1)}
+.srl b{position:absolute;left:0;top:50%;height:1px;width:calc(var(--p)*100%);background:var(--a1)}
+.mock[data-p=espectro] .bgx{display:flex;justify-content:space-between;padding:0 20px;animation:widen 8s ease-in-out infinite}
+.mock[data-p=espectro] .bgx i{width:1px;align-self:stretch}
+.mock[data-p=espectro] .bcx{background:var(--pn);border:1px solid var(--ln);border-radius:var(--r)}
+.mock[data-p=espectro] .btx{font-weight:500}
+
+/* Señal */
+.mock[data-p=senal] .nav.on{background:var(--acc);color:var(--ai)}
+.mock[data-p=senal] .ph h1{font-weight:800}
+.mock[data-p=senal] .li{background:#111;color:#fff;border-radius:3px}
+.mock[data-p=senal]{--bar:var(--ink)}
+.mock[data-p=senal] .bc1.on div i{background:var(--acc)}
+.mock[data-p=senal] .tm{font-weight:800;font-size:20px}
+.mock[data-p=senal] .lane[data-st=off] .tm{font:400 12px var(--ft)}
+.sband{flex:none;display:grid;grid-template-columns:48px minmax(0,1fr) auto auto;align-items:center;gap:16px;height:72px;padding:0 14px;border-radius:var(--r);background:var(--acc);color:var(--ai)}
+.sband .pict{width:46px;height:46px;border-radius:3px;background:#111;color:#fff;display:grid;place-items:center}
+.sband b{font:800 30px/1 var(--fd)}
+.sband small{display:block;font-size:13px;font-weight:600;opacity:.75;margin-top:2px}
+.sband .when{font:800 36px/1 var(--fn);white-space:nowrap}
+.sband .btn{background:#111;color:#fff;height:38px;padding:0 18px}
+.sg{position:relative;height:6px;background:var(--pn2);border-radius:1px}
+.sg i{position:absolute;left:0;top:0;bottom:0;background:var(--ink)}
+.sg.next i{background:var(--acc);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 40%,transparent)}
+.sg.due i{background:var(--due)}
+.sg.off{background:none;border-top:2px dashed var(--ln);height:0}
+.nclk{display:grid;gap:12px;width:100%}
+.nclk .ctime{font:800 58px/1 var(--fn)}
+.mock[data-p=senal] .brk{background:var(--acc);color:#111}
+.mock[data-p=senal] .bcx p,.mock[data-p=senal] .brth span{color:#111;opacity:.8}
+.mock[data-p=senal] .bi{background:#111;color:#fff;border:0;border-radius:4px}
+.mock[data-p=senal] .btx{font-size:168px;font-weight:800}
+.mock[data-p=senal] .brth div{background:rgba(0,0,0,.15)}
+.mock[data-p=senal] .brth i{background:#111}
+.mock[data-p=senal] .brk .btn.sec{background:#111;color:#fff;border-color:#111}
+.mock[data-p=senal] .brk .btn.ghost{color:#111}
+
+/* Mica */
+.mock[data-p=mica] .win{background:linear-gradient(140deg,color-mix(in srgb,var(--a1) 9%,var(--bg)),var(--bg) 55%,color-mix(in srgb,var(--a2) 6%,var(--bg)))}
+.mock[data-p=mica] .side{background:transparent;color:var(--ink)}
+.mock[data-p=mica] .side .btn.sec{color:var(--ink);border-color:var(--ln);background:color-mix(in srgb,var(--pn) 70%,transparent)}
+.mock[data-p=mica] .stat{border-color:var(--ln);background:color-mix(in srgb,var(--pn) 55%,transparent)}
+.mock[data-p=mica] .nav.on::before{content:"";position:absolute;left:2px;top:12px;bottom:12px;width:3px;border-radius:3px;background:var(--acc)}
+.mock[data-p=mica] .nav:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.mock[data-p=mica] .pn{background:color-mix(in srgb,var(--pn) 78%,transparent)}
+.mock[data-p=mica] .li{color:var(--acc)}
+.mock[data-p=mica]{--bar:var(--acc)}
+.fl{height:4px;border-radius:2px;background:var(--pn2);position:relative}
+.fl i{position:absolute;left:0;top:0;bottom:0;border-radius:2px;background:var(--acc)}
+.fl.due i{background:var(--due)}
+.fl.off{background:none;border-top:1px dashed var(--faint);height:0}
+.mock[data-p=mica] .brk{background:var(--bg)}
+.mock[data-p=mica] .bgx i{position:absolute;width:70%;height:90%;border-radius:50%;animation:bloom 8s ease-in-out infinite}
+.mock[data-p=mica] .bgx i:nth-child(1){left:-10%;top:-20%;background:radial-gradient(closest-side,color-mix(in srgb,var(--a1) 45%,transparent),transparent)}
+.mock[data-p=mica] .bgx i:nth-child(2){right:-15%;bottom:-25%;background:radial-gradient(closest-side,color-mix(in srgb,var(--a2) 35%,transparent),transparent);animation-delay:-4s}
+.mock[data-p=mica] .bcx{background:color-mix(in srgb,var(--pn) 70%,transparent);backdrop-filter:blur(30px);border:1px solid var(--ln);border-radius:12px}
+.mock[data-p=mica] .brth i{background:var(--acc)}
+
+/* Marea */
+.mock[data-p=marea]{--bar:var(--a1)}
+.tide{display:block;width:100%;height:30px;overflow:visible}
+.tide .hw{stroke:var(--faint);stroke-dasharray:3 3;stroke-width:1}
+.tide .wv{fill:color-mix(in srgb,var(--a1) 30%,transparent)}
+.tide .cr{fill:none;stroke:var(--a1);stroke-width:1.6}
+.tide.next .cr{stroke:var(--nx)}
+.tide.next .wv{fill:color-mix(in srgb,var(--nx) 26%,transparent)}
+.tide.due .cr{stroke:var(--due)}
+.tide.due .wv{fill:color-mix(in srgb,var(--due) 24%,transparent)}
+.tide.off .cr{stroke:var(--faint);stroke-dasharray:4 4}
+.tc .rt{fill:var(--pn2)}
+.tc .tw{fill:color-mix(in srgb,var(--a1) 55%,transparent)}
+.tc .ro{fill:none;stroke:var(--ln);stroke-width:2}
+.mock[data-p=marea] .bgx svg{position:absolute;left:-5%;width:110%;bottom:-70px;height:62%;animation:tide 8s ease-in-out infinite}
+.mock[data-p=marea] .bgx .w1{fill:color-mix(in srgb,var(--a1) 30%,transparent)}
+.mock[data-p=marea] .bgx .w2{fill:color-mix(in srgb,var(--a2) 22%,transparent)}
+
+@media (prefers-reduced-motion:reduce){.mock *,.mock .bgx{animation:none!important;transition:none!important}}
+body.shot{background:transparent}
+body.shot>*:not(#shotRoot){display:none!important}
+</style>
+</head>
+<body>
+<header class="band top">
+ <div class="wrap">
+  <div class="intro">
+   <h1>Respiro, siete rediseños</h1>
+   <p>Seis direcciones para la app de pausas y Boreal, la combinación de Aurora y Grafito. Cada una tiene su color, su letra y una forma propia de enseñar el tiempo. Las maquetas funcionan: cambia de pantalla y de tema, pulsa ▷ en un carril, toma agua o pausa el contador.</p>
+  </div>
+  <div class="gal" id="gal" aria-label="Propuestas"></div>
+ </div>
+</header>
+
+<main>
+ <section class="band" style="padding-top:8px">
+  <div class="wrap studio">
+   <div>
+    <div class="bar1">
+     <h2 id="pname">Aurora</h2>
+     <div class="tb">
+      <button class="nx" id="prev" aria-label="Propuesta anterior">← Anterior</button>
+      <button class="nx" id="next" aria-label="Propuesta siguiente">Siguiente →</button>
+     </div>
+    </div>
+    <div class="bar1">
+     <div class="seg1" id="scr" aria-label="Pantalla">
+      <button data-s="hoy">Hoy</button><button data-s="rec">Recordatorios</button><button data-s="aj">Ajustes</button><button data-s="fly">Widget</button><button data-s="brk">Descanso</button>
+     </div>
+     <div class="seg1" id="thm" aria-label="Tema de la maqueta">
+      <button data-t="light">Claro</button><button data-t="dark">Oscuro</button>
+     </div>
+    </div>
+    <div class="stage" id="stage"><div class="mock" id="mock"></div></div>
+    <p class="hint">Los datos son de ejemplo y el tiempo corre de verdad: la Vista llega a cero en unos minutos. La navegación de la izquierda también funciona.</p>
+   </div>
+   <aside class="notes" id="notes"></aside>
+  </div>
+ </section>
+
+ <section class="band" style="background:var(--pn)">
+  <div class="wrap">
+   <h2 style="font-size:clamp(24px,2.6vw,32px);margin-bottom:16px">Comparadas</h2>
+   <div class="scroll"><table class="cmp" id="cmp"></table></div>
+   <p class="hint">Valoraciones mías, de 1 a 5. El esfuerzo es lo que costaría llevarla a la app WPF actual.</p>
+  </div>
+ </section>
+
+ <section class="band">
+  <div class="wrap two">
+   <div>
+    <h2>Cómo se eligieron</h2>
+    <p><b>Aurora</b> es la dirección principal. Salió de una lista de siete ideas pensadas para Respiro y es la que se ha desarrollado con más detalle.</p>
+    <p><b>Grafito, Espectro y Señal</b> vienen de un catálogo de estilos visuales. Se compararon con Aurora en dos cosas: si el público se reconoce en ellas y si la app se entiende a la primera. Las tres ganan en algo, así que están aquí.</p>
+    <p>Otras tres se descartaron: un diccionario ilustrado, una retícula tipográfica y la carátula de un casete. Aun así, Aurora toma una regla de cada una (están en sus notas).</p>
+    <p><b>Mica</b> es la opción segura: Windows 11 hecho con cuidado. <b>Marea</b> es mi favorita personal.</p>
+    <p><b>Boreal</b> es la combinación que pediste. Grafito pone la estructura (paneles con costuras, cifras monoespaciadas, acciones peligrosas apartadas) y Aurora pone la luz, que solo marca cuánto falta para la pausa.</p>
+   </div>
+   <div>
+    <h2>Qué se mantiene en todas</h2>
+    <p>Cambia el aspecto, no el funcionamiento. Todas conservan la navegación de tres pantallas, el widget de la bandeja, los descansos con respiración, el tema claro y oscuro, y la regla de no depender solo del color: apagado se ve discontinuo y pospuesto, punteado.</p>
+    <p>Cuando elijas una, la aplico a la app real. Eso significa cambiar las paletas (<code>Light.xaml</code> y <code>Dark.xaml</code>), los estilos, el dibujo de los carriles y las ventanas de descanso. Después regenero las 42 capturas y actualizo <code>DESIGN.md</code>.</p>
+    <button class="copy" id="copy">Copiar mi elección</button>
+    <p id="copied" class="hint" aria-live="polite"></p>
+   </div>
+  </div>
+ </section>
+</main>
+<footer class="band foot"><div class="wrap">Las maquetas están hechas en HTML para comparar. No son la app, pero usan sus textos y pantallas reales. Las imágenes de arriba son capturas de estas mismas maquetas.</div></footer>
+<div id="shotRoot" hidden></div>
+
+<script>
+{
+const IC={
+ eyes:'<path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+ stretch:'<circle cx="12" cy="4.5" r="2"/><path d="M5 3.5l7 5.5 7-5.5M12 9v6m0 0l-4 6m4-6l4 6"/>',
+ water:'<path d="M12 3s6 6.6 6 11.2A6 6 0 0 1 6 14.2C6 9.6 12 3 12 3z"/>',
+ posture:'<circle cx="12" cy="4.5" r="2"/><path d="M12 8v8m-4 5l4-5 4 5M8 11h8"/>',
+ today:'<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+ bell:'<path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15L6 16zM10 20.5a2 2 0 0 0 4 0"/>',
+ sliders:'<path d="M4 6h10m4 0h2M4 12h4m4 0h8M4 18h12m4 0h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',
+ play:'<path d="M8 5.5l10 6.5-10 6.5z"/>',
+ check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+ min:'<path d="M7 12h10"/>',max:'<rect x="7" y="7" width="10" height="10" rx="1"/>',x:'<path d="M7 7l10 10M17 7L7 17"/>'
+};
+const ic=(n,s=18)=>`<svg class="i" width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
+
+const P=[
+{id:'boreal',name:'Boreal',combo:1,f:['Inter','Inter','JetBrains Mono'],r:6,
+ tag:'Aurora + Grafito: la precisión de una consola de trabajo, con luz polar que marca cuánto falta.',
+ sig:'Cada carril es un hilo de luz con regla. La barra es continua y termina en una cabeza de luz que brilla más cuanto más cerca está la pausa, y debajo una regla marca cada 5 minutos, como en un instrumento de medida. El reloj de enfoque es un anillo de aurora con cifras monoespaciadas, y en el descanso la aurora respira detrás de un panel de consola.',
+ chg:['De Grafito: fondo grafito, paneles con costuras de 1 px y sin sombras, cabeceras y cifras en JetBrains Mono, y Salir y Saltar apartados y en contorno.','De Aurora: verde y cian polar como únicos colores de señal, el brillo que crece al acercarse la pausa y la aurora que respira en los descansos.','Inter para el texto y JetBrains Mono para cifras y cabeceras. Sora desaparece para no tener tres familias de letra.'],
+ raise:['Grafito manda en la estructura y Aurora solo pone la luz. La luz no pasa a botones, fondos ni barra lateral.','En claro, el botón principal es tinta y no verde, así el color sigue significando solo cercanía.','El brillo crece con el tiempo: un carril recién empezado se ve casi apagado. No hay líneas decorativas encima de la barra. La regla da la precisión de consola sin cortar la barra en cuadrados.'],
+ risk:'Mezclar dos ideas puede diluir las dos. Si la luz se extiende más allá de los carriles, el reloj y el descanso, se pierde la sobriedad de la consola.',
+ eff:'Medio',effT:'El hilo con regla es un rectángulo con degradado, una línea con sombra de color y un patrón repetido: sencillo en WPF. La aurora del descanso se hace con degradados animados. Solo hay que incrustar Inter y JetBrains Mono.',
+ verd:'Combinación pedida: Aurora + Grafito.',rate:[5,4,5],
+ L:{bg:'#F6F7F9',pn:'#FFFFFF',pn2:'#EEF1F4',ln:'#E1E4E8',ink:'#1F2328',soft:'#59636E',faint:'#6E7781',rail:'#F0F2F5',ri:'#1F2328',ra:'#E1E4E8',acc:'#1F2328',ai:'#FFFFFF',a1:'#10B981',a2:'#0EA5E9',a3:'#84CC16',due:'#E11D63',nx:'#0284C7'},
+ D:{bg:'#0D0F12',pn:'#121418',pn2:'#181B20',ln:'#262A31',ink:'#E6E8EB',soft:'#9BA1AA',faint:'#7D848F',rail:'#0A0B0E',ri:'#C9CDD3',ra:'#1B1F25',acc:'#3DF5B0',ai:'#03140D',a1:'#3DF5B0',a2:'#38C8FF',a3:'#B6F36A',due:'#FF5C8A',nx:'#38C8FF'}},
+{id:'aurora',name:'Aurora',f:['Sora','Inter','Sora'],r:14,
+ tag:'Cada recordatorio es una cinta de luz polar que se enciende al acercarse la pausa.',
+ sig:'Las cintas de aurora. La cortina de luz de cada carril crece y brilla más a medida que se acerca su pausa, así que el siguiente descanso se ve sin leer nada. En el descanso, la aurora entera sube y baja con tu respiración.',
+ chg:['Fondo de noche polar en oscuro y nieve en claro; la barra lateral es siempre noche.','El color solo vive en las cintas, el reloj de enfoque y los descansos. El resto es tinta.','Sora para títulos y cifras; Inter para el texto.'],
+ raise:['Color en cuarentena (del diccionario ilustrado): fuera de las cintas no hay color decorativo, ni siquiera en los botones.','Retícula de 8 px (de la retícula tipográfica): márgenes, alturas y cifras grandes encajan en celdas de 8.','Cuentas que cuadran (del casete): cada carril muestra intervalo y duración, y el día pone las pausas frente al tiempo real de pantalla.'],
+ risk:'Si se abusa del brillo, se vuelve decoración. Exige que la luz solo signifique "falta poco".',
+ eff:'Medio',effT:'Hay que reescribir el dibujo de los carriles con degradados y sombras de color, e incrustar Sora e Inter (licencia libre OFL).',
+ verd:'Dirección principal.',rate:[4,4,5],
+ L:{bg:'#F5F7FB',pn:'#FFFFFF',pn2:'#EDF1F7',ln:'#DCE3EE',ink:'#0B1324',soft:'#4A5A75',faint:'#5F6F88',rail:'#0B1324',ri:'#E6EEFA',ra:'#1C2944',acc:'#0B1324',ai:'#FFFFFF',a1:'#10B981',a2:'#0EA5E9',a3:'#84CC16',due:'#E11D63',nx:'#0284C7'},
+ D:{bg:'#070B14',pn:'#0D1422',pn2:'#131D31',ln:'#1C2840',ink:'#EAF1FF',soft:'#9DB0CC',faint:'#7C8FAC',rail:'#04070E',ri:'#DCE6F7',ra:'#142038',acc:'#3DF5B0',ai:'#03140D',a1:'#3DF5B0',a2:'#38C8FF',a3:'#B6F36A',due:'#FF5C8A',nx:'#38C8FF'}},
+{id:'grafito',name:'Grafito',f:['Inter','Inter','JetBrains Mono'],r:6,
+ tag:'Una consola de trabajo: grafito, costuras de 1 px y colores de sintaxis solo para el estado.',
+ sig:'Cada carril es una barra de segmentos, como un proceso en marcha: los segmentos encendidos son el tiempo ya pasado frente a la pantalla. Las cifras van en monoespaciada y las acciones peligrosas (Salir, Saltar) quedan apartadas y en contorno.',
+ chg:['Paneles separados por líneas de 1 px, sin sombras.','Verde, azul y coral de editor de código, solo para estados.','Inter para todo y JetBrains Mono para las cifras.'],
+ risk:'Quien programa la reconocerá al instante; a otros puede parecerles fría.',
+ eff:'Bajo',effT:'Son paletas nuevas y una barra segmentada en lugar del carril actual. Habría que incrustar JetBrains Mono.',
+ verd:'Competitiva: gana en sensación profesional y pierde algo de calidez.',rate:[5,4,4],
+ L:{bg:'#F6F7F9',pn:'#FFFFFF',pn2:'#F0F2F5',ln:'#E1E4E8',ink:'#1F2328',soft:'#59636E',faint:'#6E7781',rail:'#F0F2F5',ri:'#1F2328',ra:'#E1E4E8',acc:'#1F883D',ai:'#FFFFFF',a1:'#0969DA',a2:'#BC4C00',a3:'#1A7F37',due:'#CF222E',nx:'#0969DA'},
+ D:{bg:'#0D0F12',pn:'#121418',pn2:'#181B20',ln:'#262A31',ink:'#E6E8EB',soft:'#9BA1AA',faint:'#7D848F',rail:'#0A0B0E',ri:'#C9CDD3',ra:'#1B1F25',acc:'#7EE787',ai:'#07120A',a1:'#79C0FF',a2:'#FFA657',a3:'#7EE787',due:'#FF7B72',nx:'#79C0FF'}},
+{id:'espectro',name:'Espectro',f:['IBM Plex Sans','IBM Plex Sans','IBM Plex Mono'],r:3,
+ tag:'Un espectrograma: fondo carbón y el color solo como líneas finas de luz.',
+ sig:'Un riel con los próximos 60 minutos. Cada recordatorio es una línea de luz en el minuto en que tocará, y la que ya toca se dobla y brilla en amarillo sodio. El estado se lee por la forma de la línea: continua, más gruesa si es la siguiente, oculta si está apagada.',
+ chg:['Fondo carbón en oscuro y hueso en claro, con la barra lateral siempre carbón.','Cada recordatorio tiene su propia longitud de onda: Vista cian, Estirarse verde, Agua azul y Postura naranja.','IBM Plex Sans en un solo tamaño casi para todo; Plex Mono para las cifras.'],
+ risk:'Es la más original y la más tecnológica, y también la que más cuesta entender la primera vez.',
+ eff:'Medio',effT:'El riel de 60 minutos es un control nuevo y el resto de la app es sencillo. Habría que incrustar IBM Plex.',
+ verd:'Competitiva: gana en identidad y pierde en claridad inmediata.',rate:[5,3,5],
+ w:{eyes:'#3FC6E8',stretch:'#7CE07A',water:'#5B8CFF',posture:'#FF8A4C'},wl:{eyes:'#0E7F9E',stretch:'#2F8A2D',water:'#3858C9',posture:'#C2541A'},
+ L:{bg:'#ECE9E2',pn:'#F6F4EF',pn2:'#E2DED5',ln:'#D2CDC3',ink:'#1B1A17',soft:'#55524B',faint:'#6A665E',rail:'#1B1A17',ri:'#ECE9E2',ra:'#2E2C28',acc:'#1B1A17',ai:'#ECE9E2',a1:'#0E7F9E',a2:'#2F8A2D',a3:'#C2541A',due:'#A87400',nx:'#0E7F9E'},
+ D:{bg:'#141414',pn:'#1A1A1A',pn2:'#222222',ln:'#2E2E2E',ink:'#E9E4DA',soft:'#A8A298',faint:'#8A857B',rail:'#0F0F0F',ri:'#E9E4DA',ra:'#232323',acc:'#E9E4DA',ai:'#141414',a1:'#3FC6E8',a2:'#7CE07A',a3:'#FF8A4C',due:'#F5C451',nx:'#3FC6E8'}},
+{id:'senal',name:'Señal',f:['Hanken Grotesk','Hanken Grotesk','Hanken Grotesk'],r:4,
+ tag:'Señalética de aeropuerto: bandas amarillas, números enormes y una sola decisión a la vista.',
+ sig:'Una banda amarilla fija con lo próximo en grande, por ejemplo "Agua · ahora". Debajo, los demás recordatorios forman un panel de salidas con el tiempo restante bien grande a la derecha. El amarillo solo se usa para indicar qué toca.',
+ chg:['Blanco y negro puros, con el amarillo reservado para lo siguiente.','Pictogramas blancos sobre cuadrados negros.','Hanken Grotesk, de corte humanista como la señalética, en peso extra para las cifras.'],
+ risk:'Es muy contundente. Si el amarillo se usa para algo más que lo próximo, cansa.',
+ eff:'Bajo',effT:'La banda superior es un panel normal y los carriles pasan a ser una lista. Es la más fácil de llevar a WPF después de Mica.',
+ verd:'Competitiva: la más clara de un vistazo, pero menos tecnológica.',rate:[3,5,4],
+ L:{bg:'#FFFFFF',pn:'#F5F5F5',pn2:'#E6E6E6',ln:'#DADADA',ink:'#111111',soft:'#454545',faint:'#5E5E5E',rail:'#111111',ri:'#FFFFFF',ra:'#2A2A2A',acc:'#FFCC00',ai:'#111111',a1:'#111111',a2:'#FFCC00',a3:'#111111',due:'#D9221A',nx:'#FFCC00'},
+ D:{bg:'#0A0A0A',pn:'#151515',pn2:'#222222',ln:'#2C2C2C',ink:'#F5F5F5',soft:'#B8B8B8',faint:'#8E8E8E',rail:'#000000',ri:'#FFFFFF',ra:'#1E1E1E',acc:'#FFCC00',ai:'#111111',a1:'#F5F5F5',a2:'#FFCC00',a3:'#F5F5F5',due:'#FF4D40',nx:'#FFCC00'}},
+{id:'marea',name:'Marea',pick:1,f:['Manrope','Inter','Manrope'],r:12,
+ tag:'Un panel oceanográfico: cada recordatorio es una curva de marea que sube hasta la pleamar.',
+ sig:'La marea de cada carril sube con el tiempo de pantalla y la pleamar marcada es la pausa. El reloj de enfoque es un depósito que se llena, y en el descanso el mar entero sube y baja con tu respiración.',
+ chg:['Azul petróleo profundo, espuma y coral para lo que toca.','Curvas de marea finas en vez de barras.','Manrope para títulos y cifras; Inter para el texto.'],
+ risk:'Es la más cercana al diseño actual de agua: cambia menos de lo que quizá buscas.',
+ eff:'Medio',effT:'Hay que dibujar las curvas de marea en el carril y reutilizar el agua de los descansos, que ya existe. Habría que incrustar Manrope.',
+ verd:'Mi favorita, por coherencia con lo que hace la app.',rate:[3,4,4],
+ L:{bg:'#F3F8F7',pn:'#FFFFFF',pn2:'#E4EFEF',ln:'#D2E1E1',ink:'#062A33',soft:'#3D5F66',faint:'#56737A',rail:'#003B4A',ri:'#E6F4F4',ra:'#0B5466',acc:'#003B4A',ai:'#FFFFFF',a1:'#0A8EA0',a2:'#3FBFB1',a3:'#E5533A',due:'#D9442B',nx:'#C98A0C'},
+ D:{bg:'#021A21',pn:'#05252E',pn2:'#082F3A',ln:'#0F3D48',ink:'#E3F4F4',soft:'#9EC3C6',faint:'#7AA3A7',rail:'#011218',ri:'#E3F4F4',ra:'#0A3A46',acc:'#5FE0D0',ai:'#01171C',a1:'#2BB6C9',a2:'#5FE0D0',a3:'#FF8A6B',due:'#FF7A5E',nx:'#F7C255'}},
+{id:'mica',name:'Mica',f:['"Segoe UI Variable Display","Segoe UI",Inter','"Segoe UI Variable Text","Segoe UI",Inter','"Segoe UI Variable Display","Segoe UI",Inter'],r:8,
+ tag:'Windows 11 bien hecho: fondo Mica, paneles translúcidos y barras de progreso Fluent.',
+ sig:'Usa el idioma de Windows 11 sin disfraz. El fondo toma el tono del escritorio, los paneles son translúcidos, el reloj de enfoque es un anillo Fluent y la navegación lleva la marca de color de Configuración.',
+ chg:['Fondo Mica y paneles acrílicos, en el color de acento del sistema.','Barras de progreso finas y anillo Fluent.','Segoe UI Variable, la letra del propio Windows.'],
+ risk:'Es la más segura y la menos memorable: parece una app del sistema.',
+ eff:'Bajo',effT:'WPF en .NET 9 y 10 ya trae el tema Fluent (ThemeMode). Buena parte viene hecha.',
+ verd:'Opción canónica: la categoría hecha sin sorpresas.',rate:[3,5,3],
+ L:{bg:'#F3F3F3',pn:'#FBFBFB',pn2:'#E9E9E9',ln:'#E2E2E2',ink:'#1A1A1A',soft:'#5D5D5D',faint:'#6B6B6B',rail:'#F3F3F3',ri:'#1A1A1A',ra:'#E6E6EA',acc:'#005FB8',ai:'#FFFFFF',a1:'#005FB8',a2:'#0F7B6C',a3:'#9D5D00',due:'#C42B1C',nx:'#005FB8'},
+ D:{bg:'#202020',pn:'#2B2B2B',pn2:'#363636',ln:'#3A3A3A',ink:'#FFFFFF',soft:'#C8C8C8',faint:'#9E9E9E',rail:'#202020',ri:'#FFFFFF',ra:'#2D2D2D',acc:'#60CDFF',ai:'#000000',a1:'#60CDFF',a2:'#4CC2A0',a3:'#FCE100',due:'#FF99A4',nx:'#60CDFF'}}
+];
+
+const R=[
+ {k:'eyes',n:'Vista',ev:1200,left:432,dur:20,on:true,full:false,t:'Mira lejos',d:'Busca algo a unos 6 metros y míralo hasta que acabe la cuenta.'},
+ {k:'stretch',n:'Estirarse',ev:3000,left:1900,dur:120,on:true,full:true,t:'Estírate',d:'Ponte de pie, sube los brazos y gira los hombros despacio.'},
+ {k:'water',n:'Agua',ev:3600,left:0,dur:0,on:true,full:false,t:'Bebe agua',d:'Un vaso ahora.'},
+ {k:'posture',n:'Postura',ev:1800,left:1800,dur:15,on:false,full:false,t:'Endereza la espalda',d:'Apoya la espalda, baja los hombros y sube la pantalla a la altura de los ojos.'}
+];
+const WK=[['V',82],['S',40],['D',35],['L',88],['M',74],['X',91],['J',71]];
+const F={left:1104,total:1500,block:2,of:4,run:true};
+const S={p:'boreal',s:'hoy',t:null,paused:false,glasses:4,breaks:9,snoozed:1,brk:'stretch',bl:102,back:'hoy',set:{start:true,fs:true,quiet:true,sound:true,strict:false,away:5,lang:'Automático',theme:'Automático'}};
+
+const q=new URLSearchParams(location.search);
+const SHOT=q.get('shot');
+const root=document.documentElement;
+const pageDark=()=>root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+const theme=()=>S.t||(pageDark()?'dark':'light');
+const cur=()=>P.find(p=>p.id===S.p);
+const fmt=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const prog=r=>Math.min(1,Math.max(0,1-r.left/r.ev));
+const nextR=()=>{let b=null;for(const r of R)if(r.on&&r.left>0&&(!b||r.left<b.left))b=r;return b};
+const dueR=()=>R.find(r=>r.on&&r.left<=0);
+const st=r=>!r.on?'off':r.left<=0?'due':r===nextR()?'next':'norm';
+const sub=r=>r.k==='water'?'cada 60 min · un vaso':`cada ${r.ev/60} min · ${r.dur>=60?r.dur/60+' min':r.dur+' s'}`;
+const wcol=r=>{const p=cur();if(!p.w)return'var(--a1)';return theme()==='dark'?p.w[r.k]:p.wl[r.k]};
+const ring=(p,sz,sw,cls)=>{const rr=(sz-sw)/2,c=2*Math.PI*rr,h=sz/2;return `<svg class="ring ${cls}" width="${sz}" height="${sz}" viewBox="0 0 ${sz} ${sz}">${cls==='rau'?'<defs><linearGradient id="aug" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--a2)"/><stop offset="1" style="stop-color:var(--a1)"/></linearGradient></defs>':''}<circle cx="${h}" cy="${h}" r="${rr}" class="rt" stroke-width="${sw}"/><circle cx="${h}" cy="${h}" r="${rr}" class="rf" stroke-width="${sw}" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${(c*(1-p)).toFixed(1)}" transform="rotate(-90 ${h} ${h})"/></svg>`};
+const segs=(p,n,s)=>{const on=Math.round(p*n);let h='';for(let i=0;i<n;i++)h+=`<b class="${i<on?'on':''}${i===on-1&&s!=='due'?' cur':''}"></b>`;return `<div class="gf ${s}">${h}</div>`};
+const wave=(W,H,y,amp,step,ph)=>{let d=`M0 ${y.toFixed(1)}`;for(let x=step;x<=W;x+=step)d+=` L${x} ${(y+Math.sin(x/step*0.9+ph)*amp).toFixed(1)}`;return d};
+
+/* lane visual per proposal */
+const VIS={
+ boreal:(r,s,m)=>{const p=s==='due'?1:s==='off'?0:prog(r),col=s==='due'?'var(--due)':s==='next'?'var(--a2)':'var(--a1)';return `<div class="bo ${s}${m?' mini':''}" style="--p:${p.toFixed(3)};--c:${col};--n:${r.ev/300}">${s==='off'?'<div class="tr"></div>':'<div class="tr"><i></i><em></em></div>'}${m?'':'<div class="ru"></div>'}</div>`},
+ aurora:(r,s)=>s==='off'?'<div class="au off"></div>':`<div class="au ${s}" style="--p:${(s==='due'?1:prog(r)).toFixed(3)}"><i></i><s></s></div>`,
+ grafito:(r,s,m)=>segs(s==='due'?1:s==='off'?0:prog(r),m?14:24,s),
+ espectro:(r,s)=>`<div class="sp ${s}" style="--p:${(s==='due'?1:s==='off'?0:prog(r)).toFixed(3)};--c:${wcol(r)}"><i></i></div>`,
+ senal:(r,s)=>s==='off'?'<div class="sg off"></div>':`<div class="sg ${s}"><i style="width:${((s==='due'?1:prog(r))*100).toFixed(1)}%"></i></div>`,
+ mica:(r,s)=>s==='off'?'<div class="fl off"></div>':`<div class="fl ${s}"><i style="width:${((s==='due'?1:prog(r))*100).toFixed(1)}%"></i></div>`,
+ marea:(r,s,m)=>{const H=30,p=s==='due'?1:s==='off'?0:prog(r),y=H-3-p*(H-10),cr=wave(300,H,y,s==='off'?0:2,12,r.ev/300);return `<svg class="tide ${s}" viewBox="0 0 300 ${H}" preserveAspectRatio="none"><line x1="0" y1="6" x2="300" y2="6" class="hw" vector-effect="non-scaling-stroke"/>${s==='off'?'':`<path class="wv" d="${cr} L300 ${H} L0 ${H}Z"/>`}<path class="cr" d="${cr}" vector-effect="non-scaling-stroke"/></svg>`}
+};
+const fp=()=>1-F.left/F.total;
+const CLK={
+ boreal:()=>`<div class="bclk" style="display:grid;justify-items:center;gap:8px"><div style="position:relative">${ring(fp(),124,6,'rau')}<div class="cc"><b class="ctime">${fmt(F.left)}</b><small>de 25:00</small></div></div><code>bloque ${F.block}/${F.of} · después, 5 min</code></div>`,
+ aurora:()=>`${ring(fp(),136,8,'rau')}<div class="cc"><b class="ctime">${fmt(F.left)}</b><small>de 25:00</small></div>`,
+ grafito:()=>`<div class="gclk"><b class="ctime">${fmt(F.left)}</b>${segs(fp(),25,'norm')}<code>bloque ${F.block}/${F.of} · después, descanso de 5 min</code></div>`,
+ espectro:()=>`<div class="sclk"><b class="ctime">${fmt(F.left)}</b><div class="srl" style="--p:${fp().toFixed(3)}"><b></b><i></i></div></div>`,
+ senal:()=>`<div class="nclk"><b class="ctime">${fmt(F.left)}</b><div class="sg next"><i style="width:${(fp()*100).toFixed(1)}%"></i></div></div>`,
+ mica:()=>`${ring(fp(),128,6,'rmi')}<div class="cc"><b class="ctime">${fmt(F.left)}</b><small>de 25:00</small></div>`,
+ marea:()=>{const sz=132,y=sz-10-fp()*(sz-24),d=wave(sz,sz,y,3,8,0);return `<svg class="tc" width="${sz}" height="${sz}" viewBox="0 0 ${sz} ${sz}"><defs><clipPath id="tcc"><circle cx="66" cy="66" r="62"/></clipPath></defs><circle cx="66" cy="66" r="62" class="rt"/><path class="tw" clip-path="url(#tcc)" d="${d} L${sz} ${sz} L0 ${sz}Z"/><circle cx="66" cy="66" r="62" class="ro"/></svg><div class="cc"><b class="ctime">${fmt(F.left)}</b><small>de 25:00</small></div>`}
+};
+
+const stepH=(k,f,v,u)=>`<div class="step"><button data-act="dec" data-k="${k}" data-f="${f}" aria-label="Menos">−</button><b>${v}</b><span>${u}</span><button data-act="inc" data-k="${k}" data-f="${f}" aria-label="Más">+</button></div>`;
+const swH=(on,act,k)=>`<button class="sw${on?' on':''}" role="switch" aria-checked="${on}" data-act="${act}" data-k="${k}"><i></i></button>`;
+const segH=(opts,val,act,k)=>`<div class="seg">${opts.map(o=>`<button class="${o===val?'on':''}" data-act="${act}" data-k="${k}" data-v="${o}">${o}</button>`).join('')}</div>`;
+
+function laneH(r,mini){return `<div class="lane" data-k="${r.k}"><span class="li">${ic(r.k,mini?15:18)}</span><div class="ln"><b>${r.n}</b>${mini?'':`<small>${sub(r)}</small>`}</div><div class="vis" id="v-${r.k}"></div><span class="tm" id="t-${r.k}"></span>${mini?'':`<button class="ib" data-act="${r.k==='water'?'drink':'try'}" data-k="${r.k}" title="${r.k==='water'?'Hecho':'Empezar ahora'}" aria-label="${r.k==='water'?'Hecho':'Empezar ahora'}">${ic(r.k==='water'?'check':'play',15)}</button>`}</div>`}
+
+function hoyH(){
+ const p=S.p;
+ return `<header class="ph"><h1>Hoy</h1><span class="date">jueves, 3 de diciembre</span></header>
+ ${p==='senal'?`<div class="sband"><span class="pict" id="bpic"></span><div><b id="bname"></b><small id="bsub"></small></div><span class="when" id="bwhen"></span><button class="btn" data-act="band">Empezar</button></div>`:''}
+ <section class="pn lanes"><div class="pnh"><h2>Recordatorios</h2><span class="lg">${p==='espectro'?'Próximos 60 minutos':'Solo cuenta el tiempo frente a la pantalla'}</span></div>
+ ${p==='espectro'?'<div class="sprail" id="sprail"></div>':''}
+ ${R.map(r=>laneH(r)).join('')}</section>
+ <div class="row3">
+  <section class="pn"><div class="pnh"><h2>Enfoque</h2><span class="lg">Bloque ${F.block} de ${F.of}</span></div><div class="clk" id="clk"></div><div class="fbt"><button class="btn pri" data-act="focus" id="fb"></button><button class="btn sec" data-act="stopf">Terminar</button></div></section>
+  <section class="pn"><div class="pnh"><h2>Tu día</h2><span class="lg">desde las 8:40</span></div><div class="stats" id="stats"></div></section>
+  <section class="pn"><div class="pnh"><h2>Semana</h2><span class="lg">pausas cumplidas</span></div><div class="bars">${WK.map((w,i)=>`<div class="bc1${i===6?' on':''}"><em>${w[1]} %</em><div><i style="height:${w[1]}%"></i></div><span>${w[0]}</span></div>`).join('')}</div></section>
+ </div>`;
+}
+function recH(){
+ return `<header class="ph"><h1>Recordatorios</h1><span class="date">Enciende, apaga y ajusta cada uno</span></header>
+ <div class="cards">${R.map(r=>`<section class="pn rc${r.on?'':' dim'}"><div class="rch"><span class="li">${ic(r.k,18)}</span><b>${r.n}</b>${swH(r.on,'tog',r.k)}</div>
+ <div class="fr"><span>Cada</span>${stepH(r.k,'ev',r.ev/60,'min')}</div>
+ ${r.k==='water'?`<div class="fr"><span>Meta diaria</span>${stepH('water','goal',8,'vasos')}</div><div class="fr"><span>Aviso</span>${segH(['Aviso breve'],'Aviso breve','none','water')}</div>`:`<div class="fr"><span>Duración</span>${stepH(r.k,'dur',r.dur>=60?r.dur/60:r.dur,r.dur>=60?'min':'s')}</div><div class="fr"><span>Aviso</span>${segH(['Tarjeta','Pantalla completa'],r.full?'Pantalla completa':'Tarjeta','kind',r.k)}</div>`}
+ </section>`).join('')}</div>
+ <section class="pn"><div class="fr" style="min-height:28px"><b style="font-size:15px">Bloques de enfoque</b><span class="lg">25 min de trabajo, 5 de descanso, uno largo de 15 cada 4</span></div></section>`;
+}
+function ajH(){
+ const s=S.set;
+ const row=(t,d,c)=>`<div class="fr"><div class="ds"><b>${t}</b>${d?`<small>${d}</small>`:''}</div>${c}</div>`;
+ return `<header class="ph"><h1>Ajustes</h1></header>
+ <section class="pn set"><div class="pnh"><h2>Aspecto</h2></div>
+ ${row('Tema','Automático sigue al de Windows',segH(['Claro','Oscuro','Automático'],s.theme,'theme','x'))}
+ ${row('Idioma','',segH(['Automático','Español','English'],s.lang,'lang','x'))}</section>
+ <section class="pn set"><div class="pnh"><h2>Comportamiento</h2></div>
+ ${row('Iniciar con Windows','Arranca en la bandeja al iniciar sesión',swH(s.start,'set','start'))}
+ ${row('Si te vas, cuenta como descanso','Minutos sin tocar ratón ni teclado',stepH('set','away',s.away,'min'))}
+ ${row('Esperar con pantalla completa','Presentaciones, videollamadas, juegos y vídeo',swH(s.fs,'set','fs'))}
+ ${row('Horario silencioso','De 22:00 a 07:00',swH(s.quiet,'set','quiet'))}
+ ${row('Sonido al empezar y acabar','',swH(s.sound,'set','sound'))}
+ ${row('Modo estricto','No se puede saltar ni posponer un descanso',swH(s.strict,'set','strict'))}</section>`;
+}
+function winH(){
+ return `<div class="win"><aside class="side"><div class="brand"><span class="logo"></span><span>Respiro</span></div>
+ <nav>${[['hoy','today','Hoy'],['rec','bell','Recordatorios'],['aj','sliders','Ajustes']].map(([s,i,l])=>`<button class="nav${S.s===s?' on':''}" data-go="${s}">${ic(i)}<span>${l}</span></button>`).join('')}</nav>
+ <div class="stat"><div class="stx"><b id="st1"></b><small id="st2"></small></div><button class="btn sec sm" data-act="pause" id="pb"></button></div></aside>
+ <main class="cnt"><div class="caps"><span>${ic('min',14)}</span><span>${ic('max',13)}</span><span>${ic('x',14)}</span></div><div class="pg">${S.s==='hoy'?hoyH():S.s==='rec'?recH():ajH()}</div></main></div>`;
+}
+function flyH(){
+ return `<div class="desk"><div class="wm">Tu escritorio</div><div class="fly">
+ <div class="fh"><div><small>Siguiente pausa</small><b id="fnext"></b></div><span class="logo"></span></div>
+ <div>${R.map(r=>laneH(r,true)).join('')}</div>
+ <div class="ffoc"><span>Enfoque · bloque ${F.block} de ${F.of}</span><b id="ff"></b><button class="btn sec sm" data-act="focus" id="fb"></button></div>
+ <div class="fpz"><span>Pausar recordatorios</span>${segH(['30 min','1 h','Sin límite'],S.paused?'Sin límite':'','pause','x')}</div>
+ <div class="ffoot"><button class="btn pri sm" data-go="hoy">Abrir Respiro</button><span class="sp1"></span><button class="btn ghost sm" title="Cierra Respiro del todo">Salir</button></div>
+ </div><div class="task"><span class="tray"><span class="logo"></span></span><span>11:24<br>03/12/2026</span></div></div>`;
+}
+function brkBg(){
+ const p=S.p;
+ if(p==='aurora'||p==='boreal')return '<i></i><i></i><i></i><b></b>';
+ if(p==='mica')return '<i></i><i></i>';
+ if(p==='espectro'){const c=cur(),w=theme()==='dark'?c.w:c.wl,cols=[w.eyes,w.stretch,w.water,w.posture];let h='',s=7;for(let i=0;i<46;i++){s=s*16807%2147483647;const o=(0.18+(s%100)/100*0.5).toFixed(2);h+=`<i style="background:${i===23?'var(--due)':cols[s%4]};opacity:${i===23?1:o}"></i>`}return h}
+ if(p==='marea')return `<svg viewBox="0 0 1200 400" preserveAspectRatio="none"><path class="w2" d="${wave(1200,400,40,14,40,1)} L1200 400 L0 400Z"/><path class="w1" d="${wave(1200,400,70,12,50,0)} L1200 400 L0 400Z"/></svg>`;
+ return '';
+}
+function brkH(){
+ const r=R.find(x=>x.k===S.brk);
+ return `<div class="brk"><div class="bgx">${brkBg()}</div><div class="bcx"><span class="bi">${ic(r.k,26)}</span><h2>${r.t}</h2><p>${r.d}</p><div class="btx" id="bt"></div><div class="brth"><div><i></i></div><span id="brl">Inspira</span></div><div class="bbt"><button class="btn sec" data-act="snooze">Posponer 5 min</button><button class="btn ghost" data-act="skip">Saltar</button></div></div></div>`;
+}
+
+const mock=document.getElementById('mock');
+const stage=document.getElementById('stage');
+let t0=Date.now();
+function applyTokens(){
+ const p=cur(),k=theme()==='dark'?p.D:p.L;
+ const map={bg:'--bg',pn:'--pn',pn2:'--pn2',ln:'--ln',ink:'--ink',soft:'--soft',faint:'--faint',rail:'--rail',ri:'--ri',ra:'--ra',acc:'--acc',ai:'--ai',a1:'--a1',a2:'--a2',a3:'--a3',due:'--due',nx:'--nx'};
+ for(const n in map)mock.style.setProperty(map[n],k[n]);
+ mock.style.setProperty('--fd',`${p.f[0]},Inter,sans-serif`);
+ mock.style.setProperty('--ft',`${p.f[1]},Inter,sans-serif`);
+ mock.style.setProperty('--fn',`${p.f[2]},Inter,sans-serif`);
+ mock.style.setProperty('--r',p.r+'px');
+ mock.style.colorScheme=theme();
+ root.style.setProperty('--hl',k.a1===k.ink?k.acc:k.a1);
+}
+function render(){
+ applyTokens();
+ mock.dataset.p=S.p;
+ t0=Date.now();
+ mock.innerHTML=S.s==='fly'?flyH():S.s==='brk'?brkH():winH();
+ update();
+ if(!SHOT)renderPage();
+}
+function update(){
+ const p=S.p,V=VIS[p];
+ for(const r of R){
+  const v=document.getElementById('v-'+r.k);if(!v)continue;
+  const s=st(r),lane=v.parentElement;lane.dataset.st=s;
+  v.innerHTML=V(r,s,S.s==='fly');
+  const t=document.getElementById('t-'+r.k);
+  t.textContent=s==='off'?'Apagado':s==='due'?'Ahora':p==='senal'&&S.s!=='fly'?Math.ceil(r.left/60)+' min':fmt(r.left);
+ }
+ const d=dueR(),n=nextR();
+ const st1=document.getElementById('st1');
+ if(st1){
+  st1.innerHTML=S.paused?'<i class="off"></i>En pausa':d?'<i class="due"></i>Toca descansar':'<i></i>Activo';
+  document.getElementById('st2').textContent=S.paused?'Los contadores están parados':d?`${d.n}: ahora`:n?`Siguiente: ${n.n} en ${Math.ceil(n.left/60)} min`:'';
+  document.getElementById('pb').textContent=S.paused?'Reanudar':'Pausar';
+ }
+ const clk=document.getElementById('clk');if(clk)clk.innerHTML=CLK[p]();
+ const fb=document.getElementById('fb');if(fb)fb.textContent=F.run?'Pausar':'Reanudar';
+ const stats=document.getElementById('stats');
+ if(stats)stats.innerHTML=[[S.breaks,'pausas hechas'],[S.snoozed,S.snoozed===1?'pospuesta':'pospuestas'],[`${S.glasses}<small> / 8</small>`,'vasos de agua'],['4 h 12<small> min</small>','frente a la pantalla']].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+ const bn=document.getElementById('bname');
+ if(bn){const b=d||n;if(b){document.getElementById('bpic').innerHTML=ic(b.k,24);bn.textContent=b.n;document.getElementById('bsub').textContent=sub(b);document.getElementById('bwhen').textContent=d?'Ahora':'→ '+Math.ceil(b.left/60)+' min'}}
+ const sr=document.getElementById('sprail');
+ if(sr){let h='<div class="sc"></div>',lv=0;const on=R.filter(r=>r.on).sort((a,b)=>a.left-b.left);
+  for(const r of on){const x=Math.min(1,Math.max(0,r.left)/3600)*100,du=r.left<=0,top=lv%2?28:4;lv++;
+   h+=`<i class="${du?'due':''}" style="left:${x}%;height:${72-top}px;--c:${wcol(r)}"></i><em style="left:${x}%;top:${top}px">${r.n} · ${du?'ahora':Math.ceil(r.left/60)+' min'}</em>`}
+  h+=[0,15,30,45,60].map(m=>`<u style="left:${m/60*100}%">${m}</u>`).join('');sr.innerHTML=h}
+ const fn=document.getElementById('fnext');if(fn)fn.textContent=S.paused?'En pausa':d?`${d.n} · ahora`:n?`${n.n} · en ${Math.ceil(n.left/60)} min`:'—';
+ const ff=document.getElementById('ff');if(ff)ff.textContent=fmt(F.left);
+ const bt=document.getElementById('bt');if(bt)bt.textContent=fmt(S.bl);
+ const brl=document.getElementById('brl');if(brl)brl.textContent=((Date.now()-t0)%8000)<4000?'Inspira':'Suelta';
+}
+function scale(){const s=Math.min(1,stage.clientWidth/1040);mock.style.transform=`scale(${s})`;stage.style.height=(720*s)+'px'}
+
+function tick(){
+ if(!S.paused){
+  for(const r of R)if(r.on&&r.left>0)r.left--;
+  if(F.run&&F.left>0)F.left--;
+ }
+ if(S.s==='brk'){S.bl--;if(S.bl<0){const r=R.find(x=>x.k===S.brk);r.left=r.ev;S.breaks++;S.s=S.back;render();return}}
+ update();
+}
+
+mock.addEventListener('click',e=>{
+ const g=e.target.closest('[data-go]');if(g){S.s=g.dataset.go;render();return}
+ const b=e.target.closest('[data-act]');if(!b)return;
+ const a=b.dataset.act,k=b.dataset.k,r=R.find(x=>x.k===k);
+ const startBreak=rr=>{S.brk=rr.k;S.bl=rr.dur;S.back=S.s==='brk'?'hoy':S.s;S.s='brk';render()};
+ if(a==='pause'){S.paused=!S.paused;if(S.s==='fly')render();else update();return}
+ if(a==='focus'){F.run=!F.run;update();return}
+ if(a==='stopf'){F.left=F.total;F.run=false;update();return}
+ if(a==='drink'){S.glasses=Math.min(8,S.glasses+1);r.left=r.ev;update();return}
+ if(a==='try'){startBreak(r);return}
+ if(a==='band'){const t=dueR()||nextR();if(!t)return;if(t.k==='water'){S.glasses=Math.min(8,S.glasses+1);t.left=t.ev;update()}else startBreak(t);return}
+ if(a==='skip'||a==='snooze'){const rr=R.find(x=>x.k===S.brk);rr.left=a==='skip'?rr.ev:300;if(a==='snooze')S.snoozed++;S.s=S.back;render();return}
+ if(a==='tog'){r.on=!r.on;if(r.on&&r.left<=0)r.left=r.ev;render();return}
+ if(a==='kind'){r.full=b.dataset.v==='Pantalla completa';render();return}
+ if(a==='inc'||a==='dec'){const d=a==='inc'?1:-1,f=b.dataset.f;
+  if(k==='set'){S.set.away=Math.min(30,Math.max(1,S.set.away+d))}
+  else if(f==='ev'){r.ev=Math.min(120,Math.max(5,r.ev/60+d*5))*60;r.left=Math.min(r.left,r.ev)}
+  else if(f==='dur'){if(r.dur>=60)r.dur=Math.min(600,Math.max(60,r.dur+d*60));else r.dur=Math.min(55,Math.max(5,r.dur+d*5))}
+  render();return}
+ if(a==='set'){S.set[k]=!S.set[k];render();return}
+ if(a==='lang'){S.set.lang=b.dataset.v;render();return}
+ if(a==='theme'){S.set.theme=b.dataset.v;S.t=b.dataset.v==='Claro'?'light':b.dataset.v==='Oscuro'?'dark':null;render();return}
+});
+
+/* page */
+const gal=document.getElementById('gal');
+function renderPage(){
+ const p=cur(),th=theme(),k=th==='dark'?p.D:p.L;
+ gal.innerHTML=P.map(x=>`<button class="card" data-id="${x.id}" aria-pressed="${x.id===S.p}"><img class="thumb" src="img/${x.id}-${th}.png" alt="Pantalla Hoy de la propuesta ${x.name}, tema ${th==='dark'?'oscuro':'claro'}" loading="lazy" width="1040" height="720"><span class="ct"><b>${x.name}${x.pick?'<span class="badge">Mi favorita</span>':''}${x.id==='aurora'?'<span class="badge">Principal</span>':''}${x.combo?'<span class="badge">Aurora + Grafito</span>':''}</b><span>${x.tag}</span></span></button>`).join('');
+ document.getElementById('pname').textContent=p.name;
+ for(const b of document.querySelectorAll('#scr button'))b.setAttribute('aria-pressed',b.dataset.s===S.s);
+ for(const b of document.querySelectorAll('#thm button'))b.setAttribute('aria-pressed',b.dataset.t===th);
+ const sw=[['Fondo',k.bg],['Panel',k.pn],['Tinta',k.ink],['Acento',k.acc],['Señal 1',k.a1],['Señal 2',k.a2],['Toca',k.due],['Siguiente',k.nx]];
+ const fname=p.f[0].split(',')[0].replace(/"/g,''),tname=p.f[1].split(',')[0].replace(/"/g,''),nname=p.f[2].split(',')[0].replace(/"/g,'');
+ document.getElementById('notes').innerHTML=`
+ <div><p class="tagl">${p.tag}</p></div>
+ <div><h3>Movimiento distintivo</h3><p>${p.sig}</p></div>
+ <div><h3>Paleta (${th==='dark'?'oscuro':'claro'})</h3><div class="sw1">${sw.map(s=>`<div><i style="background:${s[1]}"></i>${s[0]}<code>${s[1]}</code></div>`).join('')}</div></div>
+ <div><h3>Tipografía</h3><div class="typ"><b style="font-family:${p.f[0]},Inter,sans-serif">Respiro <span style="font-family:${p.f[2]},Inter,sans-serif">7:12</span></b><span>${fname}${nname!==fname?' + '+nname+' en cifras':''}${tname!==fname?' · texto en '+tname:''}</span></div></div>
+ <div><h3>Qué cambia en la app</h3><ul>${p.chg.map(c=>`<li>${c}</li>`).join('')}</ul></div>
+ ${p.raise?`<div><h3>${p.combo?'Reglas de la mezcla':'Lo que toma de las descartadas'}</h3><ul>${p.raise.map(c=>`<li>${c}</li>`).join('')}</ul></div>`:''}
+ <div><h3>Riesgo</h3><p>${p.risk}</p></div>
+ <div><h3>Esfuerzo: ${p.eff}</h3><p>${p.effT}</p></div>
+ <div class="meta"><span class="chip">${p.verd}</span></div>`;
+}
+function renderCmp(){
+ const dots=n=>`<span class="dots" aria-label="${n} de 5">${[1,2,3,4,5].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</span>`;
+ document.getElementById('cmp').innerHTML=`<thead><tr><th>Propuesta</th><th>Sensación</th><th>Tecnológica</th><th>Clara de un vistazo</th><th>Atractiva</th><th>Esfuerzo</th></tr></thead><tbody>${P.map(p=>`<tr><td>${p.name}</td><td>${p.tag}</td><td>${dots(p.rate[0])}</td><td>${dots(p.rate[1])}</td><td>${dots(p.rate[2])}</td><td>${p.eff}</td></tr>`).join('')}</tbody>`;
+}
+function go(id){if(!P.some(p=>p.id===id))return;S.p=id;render()}
+
+if(SHOT){
+ document.body.classList.add('shot');
+ const sr=document.getElementById('shotRoot');sr.hidden=false;sr.style.cssText='position:fixed;inset:0';
+ sr.appendChild(stage);stage.style.cssText='position:absolute;inset:0;border-radius:0;box-shadow:none';
+ S.p=SHOT;S.t=q.get('t')||'dark';S.s=q.get('s')||'hoy';
+ render();
+}else{
+ document.getElementById('scr').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.s=b.dataset.s;if(S.s==='brk'){S.brk='stretch';S.bl=102;S.back='hoy'}render()});
+ document.getElementById('thm').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.t=b.dataset.t;S.set.theme=S.t==='dark'?'Oscuro':'Claro';render()});
+ gal.addEventListener('click',e=>{const b=e.target.closest('.card');if(!b)return;location.hash=b.dataset.id;document.getElementById('pname').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})});
+ const step=d=>{const i=P.findIndex(p=>p.id===S.p);location.hash=P[(i+d+P.length)%P.length].id};
+ document.getElementById('prev').addEventListener('click',()=>step(-1));
+ document.getElementById('next').addEventListener('click',()=>step(1));
+ gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();step(e.key==='ArrowRight'?1:-1);const c=gal.querySelector(`[data-id="${S.p}"]`);if(c){c.focus();c.scrollIntoView({block:'nearest',inline:'nearest'})}}});
+ addEventListener('hashchange',()=>go(location.hash.slice(1)));
+ document.getElementById('copy').addEventListener('click',async()=>{const txt=`Me quedo con la propuesta ${cur().name} para Respiro.`;const o=document.getElementById('copied');try{await navigator.clipboard.writeText(txt);o.textContent='Copiado. Pégalo en el chat.'}catch(_){o.textContent='Escribe en el chat: '+txt}});
+ new MutationObserver(()=>{if(!S.t)render()}).observe(root,{attributes:true,attributeFilter:['data-theme']});
+ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(!S.t)render()});
+ const h=location.hash.slice(1);if(P.some(p=>p.id===h))S.p=h;
+ renderCmp();
+ render();
+ setInterval(tick,1000);
+}
+const ro=new ResizeObserver(scale);ro.observe(stage);scale();
+}
+</script>
+</body>
+</html>

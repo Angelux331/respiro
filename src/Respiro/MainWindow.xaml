@@ -1,0 +1,106 @@
+<Window x:Class="Respiro.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:core="clr-namespace:Respiro.Core"
+        Title="Respiro" Width="1000" Height="720" MinWidth="880" MinHeight="600"
+        WindowStartupLocation="CenterScreen"
+        Icon="pack://application:,,,/Assets/Respiro.ico"
+        Background="{DynamicResource B.Ground}"
+        FontFamily="{StaticResource F.Body}"
+        UseLayoutRounding="True"
+        TextOptions.TextFormattingMode="Display">
+  <WindowChrome.WindowChrome>
+    <WindowChrome CaptionHeight="40" ResizeBorderThickness="6" GlassFrameThickness="0,0,0,1"
+                  CornerRadius="0" UseAeroCaptionButtons="False" />
+  </WindowChrome.WindowChrome>
+
+  <Grid x:Name="Root">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="224" />
+      <ColumnDefinition Width="*" />
+    </Grid.ColumnDefinitions>
+
+    <!-- ===== Rail ===== -->
+    <Border Grid.Column="0" Background="{DynamicResource B.Rail}" BorderBrush="{DynamicResource B.Line}" BorderThickness="0,0,1,0">
+      <DockPanel Margin="14,18,14,16">
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="8,2,0,26">
+          <Image x:Name="Mark" Width="28" Height="28" Source="pack://application:,,,/Assets/Respiro.ico"
+                 RenderOptions.BitmapScalingMode="HighQuality" />
+          <TextBlock Text="Respiro" Margin="10,0,0,1" VerticalAlignment="Center"
+                     FontFamily="{StaticResource F.Display}" FontWeight="SemiBold" FontSize="21"
+                     Foreground="{DynamicResource B.RailInk}" />
+        </StackPanel>
+
+        <!-- status + pause, bottom of rail -->
+        <Border DockPanel.Dock="Bottom" CornerRadius="6" Padding="12,12,12,16" Background="{DynamicResource B.RailHover}"
+                BorderBrush="{DynamicResource B.Line}" BorderThickness="1">
+          <StackPanel>
+            <StackPanel Orientation="Horizontal">
+              <Ellipse x:Name="StatusDot" Width="8" Height="8" VerticalAlignment="Center" Fill="{DynamicResource B.Signal}" />
+              <TextBlock x:Name="StatusText" Margin="8,0,0,0" FontSize="12.5" Foreground="{DynamicResource B.RailInk}"
+                         TextWrapping="Wrap" MaxWidth="150" VerticalAlignment="Center" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="0,7,0,0">
+              <Ellipse x:Name="BlockDot" Width="8" Height="8" VerticalAlignment="Center" Fill="{DynamicResource B.RailInkSoft}" />
+              <TextBlock x:Name="BlockText" Margin="8,0,0,0" FontSize="12.5" Foreground="{DynamicResource B.RailInkSoft}"
+                         TextWrapping="Wrap" MaxWidth="150" VerticalAlignment="Center" />
+            </StackPanel>
+            <Button x:Name="PauseBtn" Margin="0,10,0,0" Height="30" HorizontalAlignment="Stretch" Click="PauseBtn_Click"
+                    Cursor="Hand" FocusVisualStyle="{StaticResource FocusRing}">
+              <Button.Template>
+                <ControlTemplate TargetType="Button">
+                  <Border x:Name="bd" CornerRadius="5" BorderThickness="1" BorderBrush="{DynamicResource B.LineStrong}" Background="Transparent">
+                    <TextBlock Text="{TemplateBinding Content}" HorizontalAlignment="Center" VerticalAlignment="Center"
+                               FontSize="12.5" FontWeight="SemiBold" Foreground="{DynamicResource B.RailInk}" />
+                  </Border>
+                  <ControlTemplate.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                      <Setter TargetName="bd" Property="Background" Value="{DynamicResource B.RailActive}" />
+                    </Trigger>
+                  </ControlTemplate.Triggers>
+                </ControlTemplate>
+              </Button.Template>
+            </Button>
+          </StackPanel>
+        </Border>
+
+        <StackPanel>
+          <RadioButton x:Name="NavToday" Style="{StaticResource Nav}" GroupName="nav" Tag="&#xE80F;" IsChecked="True"
+                       Content="{Binding [nav.today], Source={x:Static core:Loc.I}}" Checked="Nav_Checked" />
+          <RadioButton x:Name="NavReminders" Style="{StaticResource Nav}" GroupName="nav" Tag="&#xEA8F;"
+                       Content="{Binding [nav.reminders], Source={x:Static core:Loc.I}}" Checked="Nav_Checked" />
+          <RadioButton x:Name="NavBlock" Style="{StaticResource Nav}" GroupName="nav" Tag="&#xE72E;"
+                       Content="{Binding [nav.block], Source={x:Static core:Loc.I}}" Checked="Nav_Checked" />
+          <RadioButton x:Name="NavSettings" Style="{StaticResource Nav}" GroupName="nav" Tag="&#xE713;"
+                       Content="{Binding [nav.settings], Source={x:Static core:Loc.I}}" Checked="Nav_Checked" />
+        </StackPanel>
+      </DockPanel>
+    </Border>
+
+    <!-- ===== Content ===== -->
+    <Grid Grid.Column="1">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="36" />
+        <RowDefinition Height="*" />
+      </Grid.RowDefinitions>
+      <ContentControl x:Name="PageHost" Grid.Row="1" Focusable="False" />
+
+      <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top">
+        <Button Style="{StaticResource Btn.Caption}" Content="&#xE921;" Click="Min_Click" />
+        <Button x:Name="MaxBtn" Style="{StaticResource Btn.Caption}" Content="&#xE922;" Click="Max_Click" />
+        <Button Style="{StaticResource Btn.CaptionClose}" Content="&#xE8BB;" Click="Close_Click" />
+      </StackPanel>
+    </Grid>
+
+    <!-- Unlock sentence: covers the rail and the content, leaves the window buttons free -->
+    <Grid x:Name="ConfirmLayer" Grid.ColumnSpan="2" Margin="0,36,0,0" Visibility="Collapsed" Background="#B3000000">
+      <Border Width="460" VerticalAlignment="Center" HorizontalAlignment="Center" Padding="28,24"
+              Background="{DynamicResource B.Surface}" BorderBrush="{DynamicResource B.LineStrong}" BorderThickness="1" CornerRadius="8">
+        <Border.Effect>
+          <DropShadowEffect Color="#000000" BlurRadius="30" ShadowDepth="10" Direction="270" Opacity="0.4" />
+        </Border.Effect>
+        <ContentControl x:Name="ConfirmHost" Focusable="False" />
+      </Border>
+    </Grid>
+  </Grid>
+</Window>

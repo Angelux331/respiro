@@ -1,0 +1,41 @@
+/* Boreal, the same tokens as the app (DESIGN.md): graphite with 1 px seams, green only for "blocking". */
+:root {
+  color-scheme: dark light;
+  --bg: #0d0f12; --panel: #121418; --sunken: #181b20; --seam: #262a31; --text: #e6e8eb; --muted: #9ba1aa;
+  --accent: #3df5b0; --on-accent: #03140d; --hover: #1c2027; --signal: #3df5b0;
+}
+@media (prefers-color-scheme: light) {
+  :root { --bg: #f6f7f9; --panel: #ffffff; --sunken: #eef1f4; --seam: #e1e4e8; --text: #1f2328; --muted: #59636e;
+          --accent: #1f2328; --on-accent: #ffffff; --hover: #eef1f4; --signal: #0b8a60; }
+}
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; }
+body {
+  background: var(--bg); color: var(--text);
+  font: 15px/1.5 "Segoe UI", system-ui, sans-serif;
+  display: grid; place-items: center; padding: 24px;
+}
+::selection { background: color-mix(in srgb, var(--signal) 35%, transparent); }
+.card {
+  width: min(520px, 100%); background: var(--panel); border: 1px solid var(--seam);
+  border-radius: 6px; padding: 28px 30px 26px;
+}
+.brand { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; color: var(--muted); }
+h1 { font: 600 26px/1.25 "Segoe UI", system-ui, sans-serif; margin-top: 22px; text-wrap: balance; }
+.url {
+  margin-top: 14px; padding: 10px 12px; border: 1px solid var(--seam); border-radius: 5px; background: var(--sunken);
+  font: 600 13px/1.4 "JetBrains Mono", "Cascadia Mono", Consolas, monospace; color: var(--signal); overflow-wrap: anywhere;
+  text-decoration: line-through; text-decoration-color: var(--muted);
+}
+.note { margin-top: 12px; color: var(--muted); }
+.actions { display: flex; gap: 10px; margin-top: 24px; flex-wrap: wrap; }
+.btn {
+  font: inherit; font-size: 14px; padding: 8px 16px; border-radius: 5px; border: 1px solid var(--seam);
+  background: transparent; color: var(--text); cursor: pointer; text-decoration: none;
+  transition: background-color 150ms ease-out;
+}
+.btn:hover { background: var(--hover); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+.btn.primary:hover { filter: brightness(1.08); }
+.btn:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } }

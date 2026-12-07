@@ -1,0 +1,58 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- Boreal, light: a graphite console by day. Colour only marks how close a break is. -->
+  <Color x:Key="C.Ground">#FFF6F7F9</Color>
+  <Color x:Key="C.Surface">#FFFFFFFF</Color>
+  <Color x:Key="C.Sunken">#FFEEF1F4</Color>
+  <Color x:Key="C.Line">#FFE1E4E8</Color>
+  <Color x:Key="C.LineStrong">#FFC9CED6</Color>
+  <Color x:Key="C.Ink">#FF1F2328</Color>
+  <Color x:Key="C.InkSoft">#FF59636E</Color>
+  <Color x:Key="C.InkFaint">#FF68717C</Color>
+  <Color x:Key="C.Rail">#FFF0F2F5</Color>
+  <Color x:Key="C.RailInk">#FF1F2328</Color>
+  <Color x:Key="C.RailInkSoft">#FF59636E</Color>
+  <Color x:Key="C.RailHover">#FFE6E9ED</Color>
+  <Color x:Key="C.RailActive">#FFE1E4E8</Color>
+  <Color x:Key="C.Accent">#FF1F2328</Color>
+  <Color x:Key="C.AccentHover">#FF353B43</Color>
+  <Color x:Key="C.AccentInk">#FFFFFFFF</Color>
+  <Color x:Key="C.Signal">#FF10B981</Color>
+  <Color x:Key="C.SignalStrong">#FF0B8A60</Color>
+  <Color x:Key="C.SignalSoft">#FFBFEBDA</Color>
+  <Color x:Key="C.Lime">#FF84CC16</Color>
+  <Color x:Key="C.Due">#FFD1185A</Color>
+  <Color x:Key="C.DueSoft">#FFFCE4EC</Color>
+  <Color x:Key="C.Next">#FF0284C7</Color>
+  <Color x:Key="C.NextSoft">#FFDCEFFA</Color>
+  <Color x:Key="C.FocusRing">#FF0284C7</Color>
+  <Color x:Key="C.Shadow">#FF1F2328</Color>
+  <Color x:Key="C.SegOn">#FFFFFFFF</Color>
+  <SolidColorBrush x:Key="B.Ground" Color="{StaticResource C.Ground}" />
+  <SolidColorBrush x:Key="B.Surface" Color="{StaticResource C.Surface}" />
+  <SolidColorBrush x:Key="B.Sunken" Color="{StaticResource C.Sunken}" />
+  <SolidColorBrush x:Key="B.Line" Color="{StaticResource C.Line}" />
+  <SolidColorBrush x:Key="B.LineStrong" Color="{StaticResource C.LineStrong}" />
+  <SolidColorBrush x:Key="B.Ink" Color="{StaticResource C.Ink}" />
+  <SolidColorBrush x:Key="B.InkSoft" Color="{StaticResource C.InkSoft}" />
+  <SolidColorBrush x:Key="B.InkFaint" Color="{StaticResource C.InkFaint}" />
+  <SolidColorBrush x:Key="B.Rail" Color="{StaticResource C.Rail}" />
+  <SolidColorBrush x:Key="B.RailInk" Color="{StaticResource C.RailInk}" />
+  <SolidColorBrush x:Key="B.RailInkSoft" Color="{StaticResource C.RailInkSoft}" />
+  <SolidColorBrush x:Key="B.RailHover" Color="{StaticResource C.RailHover}" />
+  <SolidColorBrush x:Key="B.RailActive" Color="{StaticResource C.RailActive}" />
+  <SolidColorBrush x:Key="B.Accent" Color="{StaticResource C.Accent}" />
+  <SolidColorBrush x:Key="B.AccentHover" Color="{StaticResource C.AccentHover}" />
+  <SolidColorBrush x:Key="B.AccentInk" Color="{StaticResource C.AccentInk}" />
+  <SolidColorBrush x:Key="B.Signal" Color="{StaticResource C.Signal}" />
+  <SolidColorBrush x:Key="B.SignalStrong" Color="{StaticResource C.SignalStrong}" />
+  <SolidColorBrush x:Key="B.SignalSoft" Color="{StaticResource C.SignalSoft}" />
+  <SolidColorBrush x:Key="B.Lime" Color="{StaticResource C.Lime}" />
+  <SolidColorBrush x:Key="B.Due" Color="{StaticResource C.Due}" />
+  <SolidColorBrush x:Key="B.DueSoft" Color="{StaticResource C.DueSoft}" />
+  <SolidColorBrush x:Key="B.Next" Color="{StaticResource C.Next}" />
+  <SolidColorBrush x:Key="B.NextSoft" Color="{StaticResource C.NextSoft}" />
+  <SolidColorBrush x:Key="B.FocusRing" Color="{StaticResource C.FocusRing}" />
+  <SolidColorBrush x:Key="B.Shadow" Color="{StaticResource C.Shadow}" />
+  <SolidColorBrush x:Key="B.SegOn" Color="{StaticResource C.SegOn}" />
+</ResourceDictionary>
